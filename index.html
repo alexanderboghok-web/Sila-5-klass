@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>STEM 5 клас: Взаємодія тіл. Сили у природі та техніці</title>
+<meta name="claude:search" content="Інтерактивна анімована презентація-посібник для уроку STEM у 5 класі про взаємодію тіл і сили. Верхнє меню завжди на екрані, симуляції з повзунками, кумедні оригінальні персонажі (робот Ньютик і Бульбики) реагують на дії учня. Мінімум цифр, максимум наочності.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--mut:#5b6b85;--acc:#e76f51;--blue:#2a6fdb;--green:#2a9d8f;--yel:#f4a261;--line:#d7e0ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#18223a;--ink:#eef3fb;--mut:#a3b3cf;--line:#2c3b5c;--blue:#6ea2ff;--green:#4fd1c0;--acc:#ff8a6b;--yel:#ffc27a}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;overflow:clip}
+#top{height:54px;display:flex;gap:6px;align-items:center;padding:0 10px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+#top button{flex:none;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:bold;white-space:nowrap}
+#top button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(42,111,219,.35)}
+#deck{position:relative;height:calc(100% - 108px);overflow:clip}
+.slide{position:absolute;inset:0;padding:20px 34px 16px;overflow:auto;opacity:0;transform:translateX(60px);pointer-events:none;visibility:hidden;transition:opacity .45s,transform .45s,visibility 0s .45s}
+.slide.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .45s,transform .45s,visibility 0s}
+.slide.past{transform:translateX(-60px)}
+h1{font-size:40px;margin:0 0 8px;line-height:1.1}
+h2{font-size:30px;margin:0 0 6px}
+h2 small{display:block;font-size:15px;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+p{line-height:1.45;margin:6px 0}
+.grid{display:grid;grid-template-columns:minmax(260px,5fr) minmax(320px,7fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.slide{padding:14px}h1{font-size:30px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:18px}
+canvas{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.ctl label{font-size:14px;color:var(--mut)}
+.ctl output{font-weight:bold;min-width:96px;text-align:right;font-size:14px}
+.ctl input[type=range]{width:100%;accent-color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font-family:Arial,sans-serif;font-size:15px;border:2px solid var(--blue);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;transition:transform .12s,background .2s}
+button:hover{transform:translateY(-2px)}
+button.sel,button.main{background:var(--blue);color:#fff}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:bold}
+.read{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.m{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;color:var(--mut)}
+.m b{display:block;font-size:16px;color:var(--ink);margin-top:2px}
+.bar{display:block;height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:7px;transition:width .25s,background .25s}
+.fun{border-left:5px solid var(--yel);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:10px 0}
+.fun b{color:var(--acc)}
+.task{border-left:5px solid var(--green);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:10px 0}
+.task b{color:var(--green)}
+ul{margin:6px 0;padding-left:20px;line-height:1.5}
+.notes{display:none;margin-top:12px;background:#fff7d6;color:#3b2f00;border:1px dashed #d9b400;border-radius:10px;padding:8px 12px;font-size:14px}
+body.teacher .notes{display:block}
+#bar{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--card);border-top:1px solid var(--line)}
+#bar .sp{flex:1}
+#cnt{font-family:'Courier New',monospace;color:var(--mut);min-width:60px;text-align:center}
+.guide{display:flex;gap:10px;align-items:flex-end;margin:0 0 12px}
+.robot{width:84px;height:100px;flex:none;animation:bob 3s ease-in-out infinite}
+.robot .eyes{transform-origin:50px 44px;animation:blink 4.5s infinite}
+.robot .tip{animation:glow 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
+.bubble{position:relative;background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.35}
+.bubble::before{content:'';position:absolute;left:-10px;bottom:18px;border:8px solid transparent;border-right-color:var(--blue);border-left:0}
+.bubble.pop{animation:pop .4s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.hero{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;margin-top:18px}
+.hero .big{width:150px;height:180px}
+.hero svg.bl{width:110px;height:120px;animation:jump 2.2s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}35%{transform:translateY(-30px)}50%{transform:translateY(-30px)}}
+.title-hero{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tl div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:10px;padding:10px;font-size:14px}
+.tl div b{display:block;color:var(--acc);font-size:16px}
+.flip{perspective:900px;height:210px;cursor:pointer}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.open>div{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;border:1px solid var(--line);background:var(--card);overflow:auto;font-size:14px}
+.flip .f{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:18px;border-top:6px solid var(--blue)}
+.flip .f span{font-size:44px}
+.flip .b{transform:rotateY(180deg);border-top:6px solid var(--acc)}
+.flip .b li{margin-bottom:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--blue);color:#fff}
+.q{margin:10px 0}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.q button.ok{background:#2a9d8f;border-color:#2a9d8f;color:#fff}
+.q button.bad{background:#d64545;border-color:#d64545;color:#fff}
+.fb{min-height:20px;font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.rocket{width:200px;animation:bob 2.4s ease-in-out infinite}
+.rocket .flame{transform-origin:80px 174px;animation:flick .25s infinite alternate}
+@keyframes flick{from{transform:scaleY(.8)}to{transform:scaleY(1.2)}}
+#riddle{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#riddle.on{display:flex}
+.rcard{background:var(--card);border-radius:18px;padding:20px;max-width:640px;width:100%;border:3px solid var(--blue);animation:pop .4s}
+.ropts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ropts button{font-size:17px;padding:12px}
+.ropts button.ok{background:#2a9d8f;border-color:#2a9d8f;color:#fff}
+.ropts button.bad{background:#d64545;border-color:#d64545;color:#fff}
+.ropts button.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.rfb{min-height:22px;color:var(--mut);margin-bottom:8px}
+@media(max-width:560px){.ropts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="top" aria-label="Меню слайдів"></nav>
+<div id="deck">
+
+<!-- 1 -->
+<section class="slide" data-sim="" data-t="🏠 Старт">
+ <div class="title-hero">
+  <h2><small>STEM · 5 клас</small></h2>
+  <h1>Взаємодія тіл.<br>Сили у природі та техніці</h1>
+  <p style="font-size:19px;color:var(--mut)">Познайомся з Ньютиком і Бульбиками. Крути повзунки й дивись, що з ними станеться!</p>
+  <div class="hero" id="hero"></div>
+  <p class="btns"><button class="go" onclick="go(1)">Почнемо ▶</button><button onclick="toggleTeacher()">Нотатки вчителя (N)</button></p>
+  <div class="notes">Кожен розділ відкривається правильною відповіддю на загадку. Клавіша U відкриває всі розділи одразу (для вчителя), клавіша N вмикає нотатки. Симуляції спрощені (g ≈ 10 Н/кг).</div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-sim="" data-t="❓ Загадка">
+ <h2><small>Старт уроку</small>Загадка: від чого відштовхується ракета?</h2>
+ <div class="grid">
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble">Привіт! Я Ньютик. У космосі немає ні повітря, ні землі. Від чого ж ракета відштовхується?</div></div>
+   <p>Запиши свою здогадку. Повернемось до неї на наступному слайді.</p>
+   <h3>Що ми з'ясуємо</h3>
+   <ul>
+    <li>що таке взаємодія тіл;</li>
+    <li>які бувають сили: пружності, тяжіння, тертя, Архімеда, опору повітря;</li>
+    <li>як сили працюють у техніці — від велосипеда до парашута.</li>
+   </ul>
+  </div>
+  <div style="text-align:center">
+   <svg viewBox="0 0 160 250" class="rocket" aria-label="Ракета"><g><path d="M80 10C110 50 112 110 100 170H60C48 110 50 50 80 10Z" fill="#eef3fb" stroke="#14213d" stroke-width="4"/><circle cx="80" cy="85" r="16" fill="#6ea2ff" stroke="#14213d" stroke-width="4"/><path d="M60 140L30 195L62 172Z" fill="#e76f51" stroke="#14213d" stroke-width="4"/><path d="M100 140L130 195L98 172Z" fill="#e76f51" stroke="#14213d" stroke-width="4"/><g class="flame"><path d="M66 174Q80 240 94 174Z" fill="#f4a261" stroke="#14213d" stroke-width="3"/></g></g></svg>
+  </div>
+ </div>
+ <div class="notes">Учні висувають 2–3 гіпотези. Не коригуйте — повернетеся після симуляції візків. Клавіша U відкриває всі розділи без загадок.</div>
+</section>
+
+<!-- 3 carts -->
+<section class="slide" data-sim="carts" data-t="🛒 Взаємодія">
+ <h2><small>Тема 1</small>Взаємодія тіл: штовхнув — і тебе штовхнули</h2>
+ <div class="grid">
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble" id="say-carts">Штовхни візки — і подивись, хто поїде далі!</div></div>
+   <p>Коли одне тіло діє на інше, друге <b>діє у відповідь</b>. Сили <b>однакові</b>, але <b>в різні боки</b>. Це <b>взаємодія</b>.</p>
+   <div class="fun"><b>Відповідь на загадку.</b> Ракета викидає гази вниз, а гази штовхають її вгору. Їй не треба від чогось відштовхуватись! Так само плаває каракатиця й летить повітряна кулька.</div>
+   <div class="task"><b>Дослід.</b> Зроби один візок легким, а інший важким. Хто роз'їдеться далі? Чому?</div>
+  </div>
+  <div>
+   <canvas id="cv-carts"></canvas>
+   <div class="ctl">
+    <label>Лівий візок</label><input type="range" id="c-m1" min="1" max="10" value="2"><output id="o-m1"></output>
+    <label>Правий візок</label><input type="range" id="c-m2" min="1" max="10" value="8"><output id="o-m2"></output>
+    <label>Сила пружини</label><input type="range" id="c-f" min="10" max="100" value="50" step="5"><output id="o-f"></output>
+   </div>
+   <div class="btns"><button class="go" id="c-push">Штовхнути!</button><button id="c-reset">Скинути</button></div>
+   <div class="read"><div class="m" id="m-c1">Лівий візок<span class="bar"><i></i></span><b></b></div><div class="m" id="m-c2">Правий візок<span class="bar"><i></i></span><b></b></div></div>
+  </div>
+ </div>
+ <div class="notes">Сили однакові, результат різний через масу. Можна показати з повітряною кулькою на нитці.</div>
+</section>
+
+<!-- 4 spring -->
+<section class="slide" data-sim="spring" data-t="🪀 Пружність">
+ <h2><small>Тема 2</small>Сила пружності і динамометр</h2>
+ <div class="grid">
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble" id="say-spring">Пересувай повзунок «Вантаж» і зупини червону стрілку на жовтій зірочці!</div></div>
+   <p>Підвісили вантаж — пружина розтягнулась і <b>тягне його вгору</b>. Це <b>сила пружності</b>. <b>Динамометр</b> — це пружина зі шкалою: чим важчий вантаж, тим нижче стрілка.</p>
+   <div class="task"><b>Що робити:</b>
+    <ol style="margin:6px 0;padding-left:20px;line-height:1.5">
+     <li>Пересувай повзунок «Вантаж» — стрілка рухається вниз і вгору.</li>
+     <li>Зупини червону стрілку на жовтій зірочці. Це ціль.</li>
+     <li>Натисни «Нова ціль» — зірочка перескочить, влуч знову.</li>
+     <li>Зміни пружину на «жорстку». З тим самим вантажем вона розтягнеться менше чи більше?</li>
+    </ol></div>
+   <div class="fun"><b>Де працює пружність?</b> Батут, кнопка на ручці, матрац, амортизатор авто, лук.</div>
+  </div>
+  <div>
+   <canvas id="cv-spring"></canvas>
+   <div class="ctl">
+    <label>Вантаж</label><input type="range" id="s-m" min="20" max="500" value="200" step="10"><output id="o-sm"></output>
+    <label>Пружина</label><span class="btns" style="margin:0"><button data-k="25">м'яка</button><button data-k="50" class="sel">середня</button><button data-k="100">жорстка</button></span><output></output>
+   </div>
+   <div class="btns"><button class="go" id="s-new">Нова ціль</button></div>
+   <div class="read"><div class="m" id="m-sf">Сила пружини<span class="bar"><i></i></span><b></b></div><div class="m" id="m-sx">Розтягнення<span class="bar"><i></i></span><b></b></div></div>
+  </div>
+ </div>
+ <div class="notes">100 г ≈ 1 Н. Покажіть реальний динамометр. Зірочка — позначка на шкалі в 1,5–4,5 Н (учням цифри не показуємо). Закон Гука лише якісно.</div>
+</section>
+
+<!-- 5 gravity -->
+<section class="slide" data-sim="grav" data-t="🌍 Тяжіння">
+ <h2><small>Тема 3</small>Сила тяжіння: стрибок на інших планетах</h2>
+ <div class="grid">
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble" id="say-grav">Обери планету й натисни «Стрибок»!</div></div>
+   <p>Планета <b>притягує</b> до себе все навколо — це <b>сила тяжіння</b>. Вона тримає нас на землі.</p>
+   <p><b>Маса</b> — скільки речовини в тілі, вона скрізь однакова. <b>Вага</b> залежить від планети.</p>
+   <div class="fun"><b>Цікаво.</b> На Місяці стрибок удвічі вище, ніж на Марсі, і в кілька разів вище, ніж на Землі. А на Юпітері ти ледь відірвешся від землі!</div>
+   <div class="task"><b>Завдання.</b> Де Бульбик підстрибує найвище? Де найважче? Чи змінюється його маса?</div>
+  </div>
+  <div>
+   <canvas id="cv-grav"></canvas>
+   <div class="btns" id="g-pl"><button data-p="earth" class="sel">🌍 Земля</button><button data-p="moon">🌕 Місяць</button><button data-p="mars">🔴 Марс</button><button data-p="jup">🟠 Юпітер</button><button class="go" id="g-jump">Стрибок!</button></div>
+   <div class="ctl"><label>Бульбик</label><input type="range" id="g-m" min="25" max="70" value="40"><output id="o-gm"></output></div>
+   <div class="read"><div class="m" id="m-gw">Вага (тисне на землю)<span class="bar"><i></i></span><b></b></div><div class="m" id="m-gh">Висота стрибка<span class="bar"><i></i></span><b></b></div></div>
+  </div>
+ </div>
+ <div class="notes">g: Земля 10, Місяць 1,6, Марс 3,7, Юпітер 25 Н/кг (округлено). Початкова швидкість стрибка однакова (3 м/с).</div>
+</section>
+
+<!-- 6 friction -->
+<section class="slide" data-sim="fric" data-t="🧊 Тертя">
+ <h2><small>Тема 4</small>Сила тертя: чому на льоду слизько</h2>
+ <div class="grid">
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble" id="say-fric">Потягни ящик. Де його легше зрушити?</div></div>
+   <p>Коли тіла труться одне об одне, виникає <b>сила тертя</b>. Вона завжди діє <b>проти руху</b>.</p>
+   <ul><li>Тертя <b>шкодить</b>: нагріває й зношує деталі.</li><li>Тертя <b>допомагає</b>: ми ходимо, гальмуємо, тримаємо речі.</li></ul>
+   <div class="fun"><b>Цікаво.</b> Взимку дороги посипають піском (тертя більше). Лижі натирають воском (тертя менше).</div>
+   <div class="task"><b>Завдання.</b> Збільши тягу, поки ящик не зрушить. На якій поверхні це легше? А на якій складніше?</div>
+  </div>
+  <div>
+   <canvas id="cv-fric"></canvas>
+   <div class="btns" id="f-sf"><button data-mu="0.05">❄️ Лід</button><button data-mu="0.3" class="sel">🪵 Підлога</button><button data-mu="0.7">🛣️ Асфальт</button></div>
+   <div class="ctl">
+    <label>Ящик</label><input type="range" id="f-m" min="5" max="60" value="20"><output id="o-fm"></output>
+    <label>Сила тяги</label><input type="range" id="f-f" min="0" max="300" value="40" step="5"><output id="o-ff"></output>
+   </div>
+   <div class="read"><div class="m" id="m-ff">Тяга<span class="bar"><i></i></span><b></b></div><div class="m" id="m-fr">Тертя (тримає ящик)<span class="bar"><i></i></span><b></b></div></div>
+  </div>
+ </div>
+ <div class="notes">Fтертя = μ·m·g. Спрощення: тертя ковзання вважаємо рівним найбільшому тертю спокою. Коефіцієнт μ не вводимо.</div>
+</section>
+
+<!-- 7 archimedes -->
+<section class="slide" data-sim="arch" data-t="🥚 Архімед">
+ <h2><small>Тема 5</small>Сила Архімеда: плаває чи тоне</h2>
+ <div class="grid">
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble" id="say-arch">Обери рідину й предмет: плаватиме чи потоне?</div></div>
+   <p>Рідина <b>виштовхує</b> тіло вгору — це <b>сила Архімеда</b>. Якщо вона сильніша за тяжіння — тіло плаває. Якщо слабша — тоне.</p>
+   <p>Вирішує, що <b>важче</b>: тіло чи така сама порція рідини.</p>
+   <div class="fun"><b>Дослід із яйцем.</b> У прісній воді яйце тоне, а в дуже солоній плаває! У Мертвому морі тіло не тоне. Куля з пластиліну тоне, а човник із нього — ні.</div>
+   <div class="task"><b>Завдання.</b> Знайди рідину, де яйце зависне посередині. Чому човник плаває, а кулька — ні?</div>
+  </div>
+  <div>
+   <canvas id="cv-arch"></canvas>
+   <div class="btns" id="a-liq"><button data-d="900" data-c="#e9c46a">Олія</button><button data-d="1000" data-c="#7fb8f0" class="sel">Прісна вода</button><button data-d="1200" data-c="#6ea8d6">Солона вода</button><button data-d="1240" data-c="#5b9ec9">Мертве море</button></div>
+   <div class="btns" id="a-obj"><button data-o="egg" data-d="1080">🥚 Яйце</button><button data-o="wood" data-d="600" class="sel">🪵 Дерево</button><button data-o="ice" data-d="900">🧊 Лід</button><button data-o="ball" data-d="1500">⚫ Кулька</button><button data-o="boat" data-d="400">⛵ Човник</button><button data-o="iron" data-d="7800">🔩 Залізо</button></div>
+   <div class="read"><div class="m" id="m-aw">Тяжіння тягне вниз<span class="bar"><i></i></span><b></b></div><div class="m" id="m-af">Рідина виштовхує<span class="bar"><i></i></span><b></b></div></div>
+  </div>
+ </div>
+ <div class="notes">Об'єм тіла в моделі 100 см³. «Човник» — середня густина човна разом із повітрям усередині. Якщо можливо, зробіть дослід із яйцем вживу.</div>
+</section>
+
+<!-- 8 parachute -->
+<section class="slide" data-sim="para" data-t="🪂 Парашут">
+ <h2><small>Тема 6</small>Опір повітря: парашут</h2>
+ <div class="grid">
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble" id="say-para">Стрибай! Розкрий парашут у потрібний момент.</div></div>
+   <p>Повітря «гальмує» тіло, що в ньому рухається. Це <b>опір повітря</b>. Чим <b>більша площа</b> і чим <b>швидше</b> падіння — тим він сильніший.</p>
+   <p>Опір зрівнюється з тяжінням — і падіння вже <b>не пришвидшується</b>.</p>
+   <div class="fun"><b>Цікаво.</b> Без парашута падають швидше за автомобіль на трасі, а з парашутом — як спокійний велосипедист. Білка-летяга теж розтягує «парашут» зі шкіри.</div>
+   <div class="task"><b>Завдання.</b> Приземлись м'яко (шкала швидкості зелена). Що буде, якщо купол занадто малий?</div>
+  </div>
+  <div>
+   <canvas id="cv-para"></canvas>
+   <div class="btns"><button class="go" id="p-jump">Стрибок!</button><button id="p-open">Відкрити парашут</button><button id="p-reset">Знову</button></div>
+   <div class="ctl">
+    <label>Бульбик</label><input type="range" id="p-m" min="40" max="120" value="80"><output id="o-pm"></output>
+    <label>Купол</label><input type="range" id="p-a" min="5" max="60" value="30"><output id="o-pa"></output>
+   </div>
+   <div class="read"><div class="m" id="m-ph">Висота<span class="bar"><i></i></span><b></b></div><div class="m" id="m-pv">Швидкість<span class="bar"><i></i></span><b></b></div></div>
+  </div>
+ </div>
+ <div class="notes">Модель: Fопору = ½·ρ·C·S·v². Безпечне приземлення — до ≈ 8 м/с. Домашній варіант: парашут із пакета й гайка.</div>
+</section>
+
+<!-- 9 tug -->
+<section class="slide" data-sim="tug" data-t="🪢 Канат">
+ <h2><small>Тема 7</small>Рівновага сил: перетягування канату</h2>
+ <div class="grid">
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble" id="say-tug">Хто переможе? Спробуй поміняти підошви!</div></div>
+   <p>Коли сили <b>однакові й протилежні</b>, тіло стоїть: сили <b>зрівноважені</b>. Якщо одна більша — рух у її бік.</p>
+   <p>Тягнемо руками, але рух залежить ще й від <b>тертя підошов</b> об землю!</p>
+   <div class="fun"><b>Парадокс.</b> Троє у кросівках можуть перетягнути п'ятьох на льоду. Сила обмежена зчепленням із землею, а не м'язами.</div>
+   <div class="task"><b>Завдання.</b> Зроби так, щоб менша команда перемогла. Як це пояснити?</div>
+  </div>
+  <div>
+   <canvas id="cv-tug"></canvas>
+   <div class="ctl">
+    <label>Сині</label><input type="range" id="t-n1" min="1" max="6" value="3"><output id="o-n1"></output>
+    <label>Зелені</label><input type="range" id="t-n2" min="1" max="6" value="3"><output id="o-n2"></output>
+   </div>
+   <div class="btns" id="t-g1"><span style="align-self:center;font-size:14px;color:var(--mut)">Сині:</span><button data-g="300" class="sel">кросівки</button><button data-g="50">ковзкі підошви</button></div>
+   <div class="btns" id="t-g2"><span style="align-self:center;font-size:14px;color:var(--mut)">Зелені:</span><button data-g="300" class="sel">кросівки</button><button data-g="50">ковзкі підошви</button><button id="t-reset" class="go">Ще раз</button></div>
+   <div class="read"><div class="m" id="m-tl">Сила синіх<span class="bar"><i></i></span><b></b></div><div class="m" id="m-tr">Сила зелених<span class="bar"><i></i></span><b></b></div></div>
+  </div>
+ </div>
+ <div class="notes">Кожен докладає зусилля до 150 Н, але не більше, ніж утримує зчеплення (кросівки 300 Н, лід 50 Н). Обговоріть: чому футболісти носять бутси.</div>
+</section>
+
+<!-- 10 technology -->
+<section class="slide" data-sim="" data-t="🚀 Техніка">
+ <h2><small>Тема 8</small>Сили у техніці: знайди всі сили</h2>
+ <div class="guide"><div class="rb"></div><div class="bubble">Торкнись картки й дізнайся, які сили працюють у машині. Спочатку здогадайся сам!</div></div>
+ <div class="cards" id="tech"></div>
+ <div class="task"><b>Завдання.</b> Обери предмет у класі (стілець, ручка, двері) і запиши, які сили на нього діють.</div>
+ <div class="notes">Змагання команд: хто назве більше сил для одного предмета за 2 хвилини.</div>
+</section>
+
+<!-- 12 quiz -->
+<section class="slide" data-sim="" data-t="✅ Тест">
+ <h2><small>Підсумок</small>Перевір себе</h2>
+ <div class="grid">
+  <div id="quiz"></div>
+  <div>
+   <div class="guide"><div class="rb"></div><div class="bubble" id="say-quiz">Відповідай! Я підкажу, якщо помилишся.</div></div>
+   <div class="card"><h3>Запам'ятай</h3>
+    <ul>
+     <li>Взаємодія: сили <b>однакові</b>, напрямки <b>протилежні</b>.</li>
+     <li><b>Пружності</b> — відновлює форму. <b>Тяжіння</b> — притягує до планети.</li>
+     <li><b>Тертя</b> — проти руху. <b>Архімеда</b> — виштовхує вгору.</li>
+     <li><b>Опір повітря</b> росте зі швидкістю й площею.</li>
+    </ul>
+   </div>
+   <div class="read"><div class="m" id="m-q">Твій результат<span class="bar"><i></i></span><b>0 з 6</b></div></div>
+  </div>
+ </div>
+ <div class="notes">Рефлексія: «Що було найцікавішим?», «Яка сила стане в пригоді завтра?». Домашнє: дослід 2 або 3.</div>
+</section>
+
+<!-- 12 homework -->
+<section class="slide" data-sim="" data-t="📝 Домашнє">
+ <h2><small>Домашнє завдання</small>Обери один дослід і зроби вдома</h2>
+ <div class="guide"><div class="rb"></div><div class="bubble">Домашнє завдання: зроби будь-який один дослід. Принеси на урок фото або малюнок результату!</div></div>
+ <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start">
+  <div class="card"><h3>1. Домашній динамометр</h3>
+   <p><b>Потрібно:</b> гумка для волосся, скріпка, пакетик, монети, лінійка або смужка паперу.</p>
+   <ol style="padding-left:20px;line-height:1.5;margin:6px 0">
+    <li>Зачепи гумку за ручку шафи, а до її кінця причепи скріпку-гачок.</li>
+    <li>Приклей збоку смужку паперу й познач олівцем, де кінець гумки <b>без вантажу</b>.</li>
+    <li>Підвіси пакетик і поклади 5 монет. Познач, де зупинився кінець гумки.</li>
+    <li>Додай ще 5 монет і познач знову. Так до 4–5 позначок. Підпиши їх 1, 2, 3…</li>
+    <li>Тепер підвіси невідомий предмет і за позначкою дізнайся, скільки в ньому «п'ятірок монет».</li>
+   </ol>
+   <p><b>Що має вийти:</b> чим більше монет, тим нижче кінець гумки. Ти зробив власний динамометр.</p></div>
+  <div class="card"><h3>2. Яйце-плавець</h3>
+   <p><b>Потрібно:</b> висока склянка, вода, сіль, яйце, ложка.</p>
+   <ol style="padding-left:20px;line-height:1.5;margin:6px 0">
+    <li>Налий у склянку води й обережно опусти яйце. Воно тоне.</li>
+    <li>Витягни яйце й розмішай у воді 6 ложок солі.</li>
+    <li>Знову опусти яйце. Якщо воно ще тоне, досип солі.</li>
+   </ol>
+   <p><b>Що має вийти:</b> у солоній воді яйце спливає. Соляна вода виштовхує сильніше.</p></div>
+  <div class="card"><h3>3. Парашути з пакета</h3>
+   <p><b>Потрібно:</b> пакет, ножиці, нитки, гайка, секундомір телефону.</p>
+   <ol style="padding-left:20px;line-height:1.5;margin:6px 0">
+    <li>Виріж із пакета два квадрати: малий і великий.</li>
+    <li>До кутів кожного прив'яжи по нитці й зв'яжи нитки докупи, а до них причепи гайку.</li>
+    <li>Скинь по черзі обидва парашути з однієї висоти (стілець, балкон з дорослими) і засічи час падіння.</li>
+   </ol>
+   <p><b>Що має вийти:</b> великий парашут падає повільніше. Більша площа — більший опір повітря.</p></div>
+ </div>
+ <div class="fun"><b>Для сміливих.</b> Зроби «гальма» для іграшкового візка з різних матеріалів (наждачка, гума, фольга) і знайди, на чому він зупиняється найшвидше.</div>
+ <div class="notes">Безпека: парашути скидати з невеликої висоти в присутності дорослих. Дослід із сіллю — у склянці на тарілці.</div>
+</section>
+
+</div>
+<div id="riddle"></div>
+<div id="bar">
+ <button onclick="go(cur-1)">◀ Назад</button>
+ <span class="sp"></span><span id="cnt"></span><span class="sp"></span>
+ <button class="main" onclick="go(cur+1)">Далі ▶</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const DK='#14213d';
+const dark=matchMedia('(prefers-color-scheme:dark)').matches;
+const INK=dark?'#eef3fb':'#14213d',GROUND=dark?'#2c3b5c':'#c9b79c';
+function cvs(id,w,h){const c=$(id),r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);c.W=w;c.H=h;return g}
+function wd(v,min,max,arr){return arr[Math.min(arr.length-1,Math.max(0,Math.floor((v-min)/(max-min+1e-9)*arr.length)))]}
+function bindRange(id,out,fmt,cb){const e=$(id),o=$(out);const f=()=>{o.textContent=fmt(+e.value);cb&&cb(+e.value)};e.addEventListener('input',f);f()}
+function btnGroup(sel,cb){const bs=$$(sel+' button[data-k],'+sel+' button[data-p],'+sel+' button[data-mu],'+sel+' button[data-d],'+sel+' button[data-g]');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cb(b)})}
+function setM(id,f,word,col){const e=$('#'+id);e.querySelector('i').style.width=Math.round(Math.max(0,Math.min(1,f))*100)+'%';e.querySelector('i').style.background=col||'var(--blue)';e.querySelector('b').textContent=word}
+const said={};
+function say(key,text){const e=$('#say-'+key);if(!e||said[key]===text)return;said[key]=text;e.textContent=text;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function arrow(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();const a=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-12*Math.cos(a-.4),y2-12*Math.sin(a-.4));g.lineTo(x2-12*Math.cos(a+.4),y2-12*Math.sin(a+.4));g.closePath();g.fill()}
+function txt(g,s,x,y,sz,col,al){g.font=(sz||14)+'px Arial';g.fillStyle=col||INK;g.textAlign=al||'left';g.fillText(s,x,y)}
+
+/* ---- original characters ---- */
+function face(g,cx,cy,s,mood,look){
+ const ex=s*.55,er=s*.34;
+ [-1,1].forEach(d=>{g.fillStyle='#fff';g.strokeStyle=DK;g.lineWidth=1.5;g.beginPath();g.arc(cx+d*ex,cy,er,0,7);g.fill();g.stroke();g.fillStyle=DK;g.beginPath();g.arc(cx+d*ex+(look||0)*er*.4,cy+(mood==='sad'?er*.2:0),er*.46,0,7);g.fill()});
+ g.strokeStyle=DK;g.lineWidth=2;g.beginPath();const my=cy+s*.8;
+ if(mood==='wow'){g.arc(cx,my+s*.1,s*.22,0,7)}
+ else if(mood==='strain'){g.moveTo(cx-s*.45,my);for(let i=1;i<=4;i++)g.lineTo(cx-s*.45+i*s*.225,my+(i%2?s*.13:-s*.05))}
+ else if(mood==='sad'){g.arc(cx,my+s*.4,s*.42,1.15*Math.PI,1.85*Math.PI)}
+ else{g.arc(cx,my-s*.25,s*.5,.15*Math.PI,.85*Math.PI)}
+ g.stroke()}
+function blob(g,x,y,r,col,mood,look,arms){
+ g.save();g.lineWidth=2.5;g.strokeStyle=DK;g.lineCap='round';
+ if(arms){g.beginPath();const sh=y-r*1.1;
+  if(arms==='up'){g.moveTo(x-r*.85,sh);g.lineTo(x-r*1.5,y-r*2.2);g.moveTo(x+r*.85,sh);g.lineTo(x+r*1.5,y-r*2.2)}
+  else if(arms==='fwdR'){g.moveTo(x+r*.8,sh);g.lineTo(x+r*2.1,y-r*1.4);g.moveTo(x+r*.5,sh+r*.2);g.lineTo(x+r*1.9,y-r*1.2)}
+  else if(arms==='fwdL'){g.moveTo(x-r*.8,sh);g.lineTo(x-r*2.1,y-r*1.4);g.moveTo(x-r*.5,sh+r*.2);g.lineTo(x-r*1.9,y-r*1.2)}
+  else{g.moveTo(x-r*.85,sh);g.lineTo(x-r*1.5,y-r*.5);g.moveTo(x+r*.85,sh);g.lineTo(x+r*1.5,y-r*.5)}
+  g.stroke()}
+ g.fillStyle=col;g.beginPath();g.ellipse(x,y-r,r*.9,r,0,0,7);g.fill();g.stroke();
+ g.fillStyle=DK;[-1,1].forEach(d=>{g.beginPath();g.ellipse(x+d*r*.4,y+1,r*.3,r*.14,0,0,7);g.fill()});
+ face(g,x,y-r*1.12,r*.7,mood,look);g.restore()}
+const ROBOT=`<svg class="robot" viewBox="0 0 100 120"><line x1="50" y1="8" x2="50" y2="22" stroke="#14213d" stroke-width="3"/><circle class="tip" cx="50" cy="7" r="6" fill="#f4a261" stroke="#14213d" stroke-width="2"/><rect x="18" y="22" width="64" height="48" rx="16" fill="#2a6fdb" stroke="#14213d" stroke-width="3"/><rect x="27" y="31" width="46" height="30" rx="11" fill="#dff0ff"/><g class="eyes"><circle cx="40" cy="44" r="6" fill="#14213d"/><circle cx="60" cy="44" r="6" fill="#14213d"/></g><path d="M41 54q9 7 18 0" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round"/><rect x="28" y="74" width="44" height="32" rx="10" fill="#e76f51" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="90" r="6" fill="#ffd9a8" stroke="#14213d" stroke-width="2"/><line x1="28" y1="82" x2="12" y2="96" stroke="#14213d" stroke-width="5" stroke-linecap="round"/><line x1="72" y1="82" x2="88" y2="70" stroke="#14213d" stroke-width="5" stroke-linecap="round"/><rect x="34" y="106" width="12" height="10" rx="4" fill="#14213d"/><rect x="54" y="106" width="12" height="10" rx="4" fill="#14213d"/></svg>`;
+function blobSVG(col,mood){const m=mood==='wow'?'<circle cx="50" cy="62" r="5" fill="none" stroke="#14213d" stroke-width="3"/>':'<path d="M38 56q12 12 24 0" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round"/>';return`<svg class="bl" viewBox="0 0 100 110"><ellipse cx="50" cy="62" rx="38" ry="42" fill="${col}" stroke="#14213d" stroke-width="3"/><circle cx="36" cy="46" r="10" fill="#fff" stroke="#14213d" stroke-width="2"/><circle cx="64" cy="46" r="10" fill="#fff" stroke="#14213d" stroke-width="2"/><circle cx="38" cy="48" r="5" fill="#14213d"/><circle cx="66" cy="48" r="5" fill="#14213d"/>${m}<ellipse cx="34" cy="104" rx="12" ry="5" fill="#14213d"/><ellipse cx="66" cy="104" rx="12" ry="5" fill="#14213d"/></svg>`}
+$$('.guide .rb').forEach(e=>e.outerHTML=ROBOT);
+$('#hero').innerHTML=ROBOT.replace('class="robot"','class="robot big"')+['#e76f51','#2a9d8f','#f4a261','#8d6bd8'].map((c,i)=>blobSVG(c,i%2?'wow':'happy').replace('class="bl"',`class="bl" style="animation-delay:${i*.35}s"`)).join('');
+
+function plane(g,cx,cy,t){
+ g.save();g.translate(cx,cy+Math.sin(t*2)*2);g.lineJoin='round';g.lineWidth=3;g.strokeStyle=DK;
+ g.fillStyle='#d64545';g.beginPath();g.moveTo(-85,-10);g.lineTo(-125,-58);g.lineTo(-95,-58);g.lineTo(-55,-18);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#c0392b';g.beginPath();g.moveTo(-100,0);g.lineTo(-135,-4);g.lineTo(-100,-14);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#f4f7fb';g.beginPath();g.ellipse(0,0,105,30,0,0,7);g.fill();g.stroke();
+ g.fillStyle='#2a6fdb';g.beginPath();g.ellipse(0,12,98,10,0,0,Math.PI);g.fill();
+ g.fillStyle='#bfe3ff';g.beginPath();g.ellipse(80,-6,16,11,-.3,0,7);g.fill();g.stroke();
+ for(let i=0;i<3;i++){g.beginPath();g.arc(30+i*20,-6,6,0,7);g.fill();g.stroke()}
+ g.fillStyle='#14213d';g.fillRect(-38,-24,30,36);
+ g.fillStyle='#2a6fdb';g.beginPath();g.moveTo(10,18);g.lineTo(55,18);g.lineTo(5,62);g.lineTo(-35,62);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#6b7a90';g.fillRect(105,-6,10,12);g.strokeRect(105,-6,10,12);
+ g.strokeStyle=DK;g.lineWidth=4;g.beginPath();const a=t*40;g.moveTo(121,-4-Math.sin(a)*22);g.lineTo(121,4+Math.sin(a)*22);g.stroke();
+ g.restore()}
+const SIMS={};
+
+/* ---- carts ---- */
+SIMS.carts=(()=>{
+ const g=cvs('#cv-carts',720,250);let s,m1=2,m2=8,F=50;
+ const W5=['дуже легкий','легкий','середній','важкий','дуже важкий'];
+ bindRange('#c-m1','#o-m1',v=>wd(v,1,10,W5),v=>{m1=v;reset()});
+ bindRange('#c-m2','#o-m2',v=>wd(v,1,10,W5),v=>{m2=v;reset()});
+ bindRange('#c-f','#o-f',v=>wd(v,10,100,['слабка','середня','сильна']),v=>{F=v;reset()});
+ function reset(){s={x1:350,x2:370,v1:0,v2:0,push:0};setM('m-c1',0,'стоїть');setM('m-c2',0,'стоїть');say('carts','Штовхни візки — і подивись, хто поїде далі!')}
+ $('#c-push').onclick=()=>{if(s.push)return;s.v1=-F/(m1*20);s.v2=F/(m2*20);s.push=1;
+  setM('m-c1',Math.abs(s.v1)/2.5,wd(Math.abs(s.v1),0,2.5,['повільно','помірно','швидко','дуже швидко']),'#2a6fdb');
+  setM('m-c2',s.v2/2.5,wd(s.v2,0,2.5,['повільно','помірно','швидко','дуже швидко']),'#e76f51');
+  say('carts',m1===m2?'Однакові візки — однаково роз’їхались!':(m1<m2?'Сила однакова, а легкий візок помчав швидше!':'Сила однакова, а легкий візок справа помчав швидше!'))};
+ $('#c-reset').onclick=reset;
+ function cart(x,w,m,col){g.fillStyle=col;g.fillRect(x,120,w,40);g.strokeStyle=DK;g.lineWidth=2;g.strokeRect(x,120,w,40);g.fillStyle=DK;[x+12,x+w-12].forEach(cx=>{g.beginPath();g.arc(cx,166,9,0,7);g.fill()})}
+ function frame(dt){
+  const a=0.8,k=50;
+  ['v1','v2'].forEach(n=>{const v=s[n];if(v){const d=Math.min(Math.abs(v),a*dt);s[n]=v-Math.sign(v)*d}});
+  s.x1+=s.v1*k*dt;s.x2+=s.v2*k*dt;
+  g.clearRect(0,0,720,250);g.fillStyle=GROUND;g.fillRect(0,175,720,75);
+  const w1=40+m1*7,w2=40+m2*7;
+  cart(s.x1-w1,w1,m1,'#2a6fdb');cart(s.x2,w2,m2,'#e76f51');
+  const mv=s.push&&(s.v1||s.v2);
+  blob(g,s.x1-w1/2,120,14+m1,'#ffd166',mv?'wow':'happy',mv?-1:1,mv?'up':'down');
+  blob(g,s.x2+w2/2,120,14+m2*.7,'#95e1a3',mv?'wow':'happy',mv?1:-1,mv?'up':'down');
+  const gap=s.x2-s.x1;g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(s.x1,140);for(let i=1;i<=8;i++){g.lineTo(s.x1+gap*i/8,140+(i%2?-9:9))}g.lineTo(s.x2,140);g.stroke();
+  if(!s.push)txt(g,'Пружина стиснута між візками',360,30,16,INK,'center');
+  if(s.v1)arrow(g,s.x1-w1/2,60,s.x1-w1/2+s.v1*60,60,'#2a6fdb',5);
+  if(s.v2)arrow(g,s.x2+w2/2,60,s.x2+w2/2+s.v2*60,60,'#e76f51',5);
+ }
+ reset();return{frame,start:reset}})();
+
+/* ---- spring ---- */
+SIMS.spring=(()=>{
+ const g=cvs('#cv-spring',720,340);let m=.2,k=50,y=0,v=0,target=3,hit=false;
+ bindRange('#s-m','#o-sm',v=>wd(v,20,500,['дуже легкий','легкий','середній','важкий','дуже важкий']),val=>{m=val/1000;upd()});
+ btnGroup('.slide[data-sim=spring] .ctl',b=>{k=+b.dataset.k;upd()});
+ $('#s-new').onclick=()=>{target=[1.5,2,2.5,3,3.5,4,4.5][Math.floor(Math.random()*7)];hit=false;say('spring','Нова ціль! Підбери вантаж.')};
+ function upd(){const F=m*10,x=F/k;setM('m-sf',F/5,wd(F,0,5,['мала','середня','велика']),'#e76f51');setM('m-sx',x/.2,wd(x*k/50*50/k,0,.2,['невелике','помітне','велике']),'#2a9d8f')}
+ function frame(dt){
+  const F=m*10,x=F/k,tgt=x*700;
+  for(let i=0;i<6;i++){const h=Math.min(dt,.03)/6;const a=-(k/m)*(y-tgt)-3.5*v;v+=a*h;y+=v*h}
+  const ok=Math.abs(F-target)<.16;if(ok&&!hit){hit=true;say('spring','Влучив! Стрілка рівно на зірочці!')}if(!ok&&hit){hit=false;say('spring','Майже! Додай або зніми вантаж.')}
+  g.clearRect(0,0,720,340);
+  g.fillStyle=dark?'#2c3b5c':'#cfd8e6';g.fillRect(200,10,320,14);
+  const top=24,len=70,len2=len+y;
+  g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(360,top);for(let i=1;i<=14;i++)g.lineTo(360+(i%2?-22:22),top+len2*i/14);g.lineTo(360,top+len2);g.stroke();
+  const by=top+len2;
+  g.fillStyle=dark?'#18223a':'#fff';g.strokeStyle=INK;g.lineWidth=2;g.fillRect(560,20,100,300);g.strokeRect(560,20,100,300);
+  g.lineWidth=1.5;for(let f=0;f<=5.01;f+=.5){const yy=top+len+f/k*700;g.beginPath();g.moveTo(560,yy);g.lineTo(Number.isInteger(f)?585:575,yy);g.stroke()}
+  const ty=top+len+target/k*700;g.fillStyle=ok?'#2a9d8f':'#f4a261';g.strokeStyle=DK;g.lineWidth=2;g.beginPath();for(let i=0;i<10;i++){const r=i%2?7:15,a=-Math.PI/2+i*Math.PI/5;g.lineTo(620+r*Math.cos(a),ty+r*Math.sin(a))}g.closePath();g.fill();g.stroke();
+  g.strokeStyle='#e76f51';g.lineWidth=3;g.beginPath();g.moveTo(552,by);g.lineTo(600,by);g.stroke();arrow(g,600,by,566,by,'#e76f51',3);txt(g,'ціль',642,ty+5,13,INK);txt(g,'стрілка',545,by-8,13,'#e76f51','right');txt(g,'динамометр',610,14,13,INK,'center');
+  const sz=30+m*70;g.fillStyle='#2a6fdb';g.fillRect(360-sz/2,by,sz,sz*1.1);g.strokeStyle=DK;g.lineWidth=2;g.strokeRect(360-sz/2,by,sz,sz*1.1);
+  face(g,360,by+sz*.4,sz*.28,ok?'happy':(m>.35?'strain':'wow'),0);
+  arrow(g,290,by+10,290,by+55,'#e76f51',4);txt(g,'тяжіння',230,by+75,13,'#e76f51');
+  arrow(g,430,by+55,430,by+10,'#2a9d8f',4);txt(g,'пружність',440,by+75,13,'#2a9d8f');
+  upd();
+ }
+ return{frame,start(){y=0;v=0;hit=false;upd()}}})();
+
+/* ---- gravity ---- */
+SIMS.grav=(()=>{
+ const g=cvs('#cv-grav',720,300);
+ const PL={earth:{g:10,bg:['#a7d8ff','#e8f6ff'],gr:'#7bbf6a',say:'Ось Земля. Звичайний стрибок.'},moon:{g:1.6,bg:['#0b1020','#1b2540'],gr:'#9aa0a8',say:'Ого, я майже літаю! Тут тяжіння слабке.'},mars:{g:3.7,bg:['#e0a283','#f7d9c4'],gr:'#b5583a',say:'Марс: вище, ніж на Землі, але нижче, ніж на Місяці.'},jup:{g:25,bg:['#c58b5c','#efd2a8'],gr:'#9c6a3f',say:'Ой, як важко! Тут тяжіння дуже сильне.'}};
+ let p='earth',m=40,y=0,vy=0,air=false;const V0=3,S=40,GY=250;
+ bindRange('#g-m','#o-gm',v=>wd(v,25,70,['легкий','середній','важкий']),v=>{m=v;upd()});
+ btnGroup('#g-pl',b=>{p=b.dataset.p;y=0;vy=0;air=false;upd();say('grav',PL[p].say);jump()});
+ $('#g-jump').onclick=jump;
+ function jump(){if(!air){vy=V0;air=true}}
+ function upd(){const gg=PL[p].g;setM('m-gw',m*gg/1750*1.6,wd(m*gg,0,1750,['легко','помірно','важко','дуже важко']),'#e76f51');const h=V0*V0/(2*gg);setM('m-gh',h/3,wd(h,0,3,['низько','трохи вище','високо','дуже високо']),'#2a9d8f')}
+ function frame(dt){
+  const gg=PL[p].g;if(air){vy-=gg*dt;y+=vy*dt;if(y<=0){y=0;vy=0;air=false}}
+  const c=PL[p],gr=g.createLinearGradient(0,0,0,GY);gr.addColorStop(0,c.bg[0]);gr.addColorStop(1,c.bg[1]);g.fillStyle=gr;g.fillRect(0,0,720,300);
+  if(p==='moon'){g.fillStyle='#fff';for(let i=0;i<30;i++)g.fillRect((i*97)%720,(i*53)%200,2,2)}
+  g.fillStyle=c.gr;g.fillRect(0,GY,720,50);
+  for(let i=1;i<=6;i++){const yy=GY-i*S;g.strokeStyle='rgba(0,0,0,.18)';g.setLineDash([4,6]);g.beginPath();g.moveTo(40,yy);g.lineTo(700,yy);g.stroke();g.setLineDash([])}
+  const r=16+(m-25)/45*8;
+  blob(g,360,GY-y*S,r,'#ffd166',air?'wow':(p==='jup'?'strain':'happy'),0,air?'up':'down');
+  const fg=m*gg,len=Math.min(110,fg/1750*1.6*110);arrow(g,460,GY-60,460,GY-60+Math.max(14,len),'#d64545',5);txt(g,'тяжіння',472,GY-52,13,p==='moon'?'#fff':INK);
+  txt(g,{earth:'Земля',moon:'Місяць',mars:'Марс',jup:'Юпітер'}[p],700,28,20,p==='moon'?'#fff':INK,'right');
+ }
+ return{frame,start(){upd();y=0;vy=0;air=false}}})();
+
+/* ---- friction ---- */
+SIMS.fric=(()=>{
+ const g=cvs('#cv-fric',720,260);let mu=.3,m=20,F=40,v=0,off=0,last='';
+ bindRange('#f-m','#o-fm',v=>wd(v,5,60,['легкий ящик','середній','важкий ящик']),val=>{m=val});
+ bindRange('#f-f','#o-ff',v=>wd(v,0,300,['слабка','середня','сильна','дуже сильна']),val=>{F=val});
+ btnGroup('#f-sf',b=>{mu=+b.dataset.mu;last=''});
+ function frame(dt){
+  const fm=mu*m*10;
+  if(v>0){const a=(F-fm)/m;v=Math.max(0,v+a*dt)}else if(F>fm){v=0.05}
+  off=(off+v*dt*60)%40;
+  const fr=v>0?fm:Math.min(F,fm);
+  setM('m-ff',F/420,wd(F,0,301,['слабка','середня','сильна','дуже сильна']),'#2a6fdb');setM('m-fr',fr/420,wd(fr,0,421,['ледь чутно','слабке','помітне','сильне']),'#d64545');
+  const st=v>0?(F>fm?'go':'brake'):(F>0?'hold':'idle');
+  if(st!==last){last=st;say('fric',{go:mu<.1?'Ух! На льоду їде легко!':'Рушив! Тяга сильніша за тертя.',brake:'Тяги мало — тертя зупиняє ящик.',hold:'Ящик стоїть: тертя тримає його. Тягни сильніше!',idle:'Потягни ящик. Де його легше зрушити?'}[st])}
+  g.clearRect(0,0,720,260);
+  g.fillStyle=mu<.1?'#cfeaf7':(mu<.5?'#d8b98a':'#8a8f98');g.fillRect(0,170,720,90);
+  g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=2;for(let i=-1;i<20;i++){g.beginPath();g.moveTo(i*40-off,170);g.lineTo(i*40-off-14,260);g.stroke()}
+  const s=44+m*1.1,bx=300-s/2,by=170-s;g.fillStyle='#e76f51';g.fillRect(bx,by,s,s);g.strokeStyle=DK;g.lineWidth=3;g.strokeRect(bx,by,s,s);
+  face(g,300,by+s*.38,s*.18,v>0?(mu<.1?'wow':'happy'):(F>0?'strain':'happy'),v>0?1:0);
+  blob(g,300,by,12,'#ffd166',v>0?'happy':(F>0?'strain':'happy'),0,'down');
+  arrow(g,bx+s,by+s/2,bx+s+Math.max(8,F*.7),by+s/2,'#2a6fdb',6);
+  if(fr>0.5){arrow(g,bx,by+s-8,bx-Math.max(8,fr*.7),by+s-8,'#d64545',6)}
+ }
+ return{frame,start(){v=0;last=''}}})();
+
+/* ---- archimedes ---- */
+SIMS.arch=(()=>{
+ const g=cvs('#cv-arch',720,300);let dl=1000,col='#7fb8f0',dobj=600,kind='wood',y=0,vy=0,last='';
+ btnGroup('#a-liq',b=>{dl=+b.dataset.d;col=b.dataset.c;last=''});
+ btnGroup('#a-obj',b=>{dobj=+b.dataset.d;kind=b.dataset.o;y=40;vy=0;last=''});
+ const TX=50,TY=90,TW=620,TH=190;
+ function target(){const r=dobj/dl;const h=70;if(r<.98)return TY+30-h*(1-r);if(r<1.02)return TY+TH/2-h/2;return TY+TH-h-6}
+ function state(){const r=dobj/dl;return r<.98?'float':(r<1.02?'hover':'sink')}
+ function frame(dt){
+  const t=target();const h=Math.min(dt,.03);vy+=((t-y)*60-vy*9)*h;y+=vy*h;
+  const r=dobj/dl,W=dobj*1e-4*10,FA=r<1?W:dl*1e-4*10,mx=Math.max(W,FA);
+  const eq=Math.abs(W-FA)/mx<.03;
+  setM('m-aw',W/mx,eq?'однаково':(W>FA?'сильніше':'слабше'),'#d64545');
+  setM('m-af',FA/mx,eq?'однаково':(FA>W?'сильніше':'слабше'),'#2a9d8f');
+  const st=state();if(st!==last){last=st;say('arch',st==='float'?'Плаває! Рідина виштовхує сильніше, ніж тягне тяжіння.':(st==='hover'?'Завис посередині! Сили зрівноважені.':'Тоне! Тяжіння сильніше за виштовхування.'))}
+  g.clearRect(0,0,720,300);g.fillStyle=dark?'#18223a':'#fff';g.fillRect(0,0,720,300);
+  g.fillStyle=col;g.globalAlpha=.75;g.fillRect(TX,TY+30,TW,TH-30);g.globalAlpha=1;
+  g.strokeStyle=INK;g.lineWidth=4;g.beginPath();g.moveTo(TX,TY-10);g.lineTo(TX,TY+TH);g.lineTo(TX+TW,TY+TH);g.lineTo(TX+TW,TY-10);g.stroke();
+  g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;g.beginPath();g.moveTo(TX,TY+30);for(let i=0;i<=TW;i+=10)g.lineTo(TX+i,TY+30+Math.sin(i/20+performance.now()/500)*2);g.stroke();
+  const ox=360;let cy=y+35;
+  if(kind==='egg'){g.fillStyle='#f7efe3';g.strokeStyle='#a89f8e';g.lineWidth=3;g.beginPath();g.ellipse(ox,cy,28,38,0,0,7);g.fill();g.stroke()}
+  else if(kind==='boat'){g.fillStyle='#c97b3a';g.beginPath();g.moveTo(ox-55,y+20);g.lineTo(ox+55,y+20);g.lineTo(ox+35,y+70);g.lineTo(ox-35,y+70);g.closePath();g.fill();g.strokeStyle=DK;g.lineWidth=2;g.stroke()}
+  else if(kind==='iron'){g.fillStyle='#6c757d';g.fillRect(ox-24,y+8,48,54);g.strokeStyle=DK;g.lineWidth=2;g.strokeRect(ox-24,y+8,48,54)}
+  else if(kind==='ball'){g.fillStyle='#c97b3a';g.beginPath();g.arc(ox,cy,34,0,7);g.fill();g.strokeStyle=DK;g.lineWidth=2;g.stroke()}
+  else{g.fillStyle=kind==='wood'?'#a9744f':'#cdeefc';g.fillRect(ox-40,y,80,70);g.strokeStyle=DK;g.lineWidth=2;g.strokeRect(ox-40,y,80,70)}
+  const mood=st==='float'?'happy':(st==='hover'?'wow':'sad');
+  face(g,ox,kind==='boat'?y+42:cy-4,kind==='egg'?10:12,Math.abs(vy)>25?'wow':mood,0);
+  const wl=75*W/mx,fl=75*FA/mx;
+  arrow(g,ox+80,y+20,ox+80,y+20+Math.max(10,wl),'#d64545',5);txt(g,'тяжіння',ox+92,y+30+Math.max(10,wl),13,'#d64545');
+  arrow(g,ox-80,y+60,ox-80,y+60-Math.max(10,fl),'#2a9d8f',5);txt(g,'виштовхує',ox-92,y+54-Math.max(10,fl),13,'#2a9d8f','right');
+ }
+ return{frame,start(){y=40;vy=0;last=''}}})();
+
+/* ---- parachute ---- */
+SIMS.para=(()=>{
+ const g=cvs('#cv-para',720,340);let m=80,A=30;let st;
+ bindRange('#p-m','#o-pm',v=>wd(v,40,120,['легкий','середній','важкий']),v=>m=v);
+ bindRange('#p-a','#o-pa',v=>wd(v,5,60,['малий','середній','великий']),v=>A=v);
+ function reset(){st={alt:600,v:0,jump:false,open:0,opening:false,land:null};say('para','Стрибай! Розкрий парашут у потрібний момент.')}
+ $('#p-jump').onclick=()=>{if(!st.jump){st.jump=true;say('para','Ааа, лечу! Не забудь розкрити парашут!')}};
+ $('#p-open').onclick=()=>{if(st.jump&&!st.land){st.opening=true;say('para','Парашут розкрився! Падіння сповільнюється.')}};
+ $('#p-reset').onclick=reset;
+ const clouds=[...Array(14)].map((_,i)=>({a:60+i*42,x:(i*137)%720}));
+ function frame(dt){
+  if(st.jump&&!st.land){
+   const h=Math.min(dt,.03);
+   for(let i=0;i<3;i++){const hh=h/3;
+    if(st.opening)st.open=Math.min(1,st.open+hh/1.5);
+    const cs=0.7+st.open*(1.5*A-0.7);
+    const drag=0.5*1.2*cs*st.v*st.v;
+    st.v+=(10-drag/m)*hh;st.alt-=st.v*hh;
+    if(st.alt<=0){st.alt=0;st.land=st.v;say('para',st.v<8?'Ура! М’яке приземлення!':'Ой! Занадто швидко. Відкрий парашут раніше або збільш купол.');break}}
+  }
+  const vv=st.land!=null?st.land:st.v;
+  setM('m-ph',st.alt/600,wd(st.alt,0,601,['майже на землі','низько','високо']),'#2a6fdb');
+  setM('m-pv',vv/60,vv<8?'безпечна':(vv<25?'небезпечна':'дуже велика'),vv<8?'#2a9d8f':(vv<25?'#f4a261':'#d64545'));
+  g.clearRect(0,0,720,340);const gr=g.createLinearGradient(0,0,0,340);gr.addColorStop(0,'#5aa9e6');gr.addColorStop(1,'#cfe9fb');g.fillStyle=gr;g.fillRect(0,0,720,340);
+  g.fillStyle='rgba(255,255,255,.85)';clouds.forEach(c=>{const y=130+(st.alt-c.a)*1.5;if(y>-30&&y<370){g.beginPath();g.ellipse(c.x,y,50,16,0,0,7);g.ellipse(c.x+30,y-8,30,14,0,0,7);g.fill()}});
+  const gy=130+st.alt*1.5;if(gy<340){g.fillStyle='#6aa84f';g.fillRect(0,gy,720,340-gy);g.fillStyle='#a67c52';g.fillRect(0,gy,720,6)}
+  const px=360,py=130;
+  const pcy=140+(st.alt-600)*1.5;
+  const pdx=(600-st.alt)*3;if(pcy>-90&&pdx<900)plane(g,px+30+pdx,pcy,performance.now()/1000);
+  if(!st.jump)blob(g,px,py+30,14,'#ffd166','happy',0,'down');
+  const cs=st.open;
+  if(st.jump||st.land!=null){
+   const dy=st.land!=null?(gy-8-py-28):0,y0=py+dy;
+   if(cs>0){const r=14+A*1.1*cs,top=y0-95*cs-30;g.fillStyle='#e76f51';g.beginPath();g.ellipse(px,top,r*1.6,r*.8,0,Math.PI,0);g.fill();g.strokeStyle=DK;g.lineWidth=1.5;[-1,-.5,0,.5,1].forEach(k=>{g.beginPath();g.moveTo(px+k*r*1.6,top);g.lineTo(px,y0+2);g.stroke()})}
+   const mood=st.land!=null?(vv<8?'happy':'sad'):(vv>25&&cs<.5?'wow':'happy');
+   blob(g,px,y0+30,13+(m-40)/80*5,'#ffd166',mood,0,cs>0?'up':'up');
+   const cs2=0.7+st.open*(1.5*A-0.7),drag=0.5*1.2*cs2*st.v*st.v,W=m*10;
+   if(st.land==null){arrow(g,px+70,y0,px+70,y0+Math.min(W/6,100),'#d64545',5);txt(g,'тяжіння',px+82,y0+Math.min(W/6,100),13,DK);
+    arrow(g,px-70,y0+Math.min(drag/6,100),px-70,y0,'#2a6fdb',5);txt(g,'опір повітря',px-82,y0+Math.min(drag/6,100),13,DK,'right')}}
+ }
+ reset();return{frame,start(){reset()}}})();
+
+/* ---- tug of war ---- */
+SIMS.tug=(()=>{
+ const g=cvs('#cv-tug',720,260);let n1=3,n2=3,g1=300,g2=300,pos=0,vel=0,done=null,last='';
+ bindRange('#t-n1','#o-n1',v=>v+' гравц.',v=>n1=v);bindRange('#t-n2','#o-n2',v=>v+' гравц.',v=>n2=v);
+ btnGroup('#t-g1',b=>g1=+b.dataset.g);btnGroup('#t-g2',b=>g2=+b.dataset.g);
+ $('#t-reset').onclick=()=>{pos=0;vel=0;done=null;last=''};
+ function frame(dt){
+  const FL=n1*Math.min(150,g1),FR=n2*Math.min(150,g2),net=FL-FR;
+  if(!done){vel+=(net/160-vel*2)*Math.min(dt,.03);pos=Math.max(-1,Math.min(1,pos+vel*dt*.5));if(Math.abs(pos)>=1)done=pos<0?'сині':'зелені'}
+  setM('m-tl',FL/900,wd(FL,0,901,['слабка','середня','сильна','дуже сильна']),'#2a6fdb');setM('m-tr',FR/900,wd(FR,0,901,['слабка','середня','сильна','дуже сильна']),'#2a9d8f');
+  const st=done?'d'+done:(Math.abs(net)<5?'eq':(net>0?'L':'R'));
+  if(st!==last){last=st;say('tug',done?'Перемогли '+done+'! Чому? Подивись на силу команд.':(st==='eq'?'Рівновага: сили однакові — ніхто не рухається.':(net>0?'Сині тягнуть сильніше й перемагають.':'Зелені тягнуть сильніше й перемагають.')))}
+  g.clearRect(0,0,720,260);
+  g.fillStyle=g1<100?'#cfeaf7':'#8bc34a';g.fillRect(0,198,360,62);g.fillStyle=g2<100?'#cfeaf7':'#8bc34a';g.fillRect(360,198,360,62);
+  g.strokeStyle=DK;g.lineWidth=2;g.setLineDash([6,6]);g.beginPath();g.moveTo(360,70);g.lineTo(360,260);g.stroke();g.setLineDash([]);
+  const mid=360+pos*180;g.strokeStyle='#8d5a2b';g.lineWidth=6;g.beginPath();g.moveTo(40,160);g.lineTo(680,160);g.stroke();
+  g.fillStyle='#e76f51';g.fillRect(mid-6,140,12,40);
+  const shift=pos*80;
+  function player(x,dir,col,strong,slip,winner){const mood=done?(winner?'happy':'sad'):(slip&&!strong?'wow':'strain');g.save();g.translate(x,200);g.rotate(dir*-1*(done?.05:.28));blob(g,0,0,15,col,mood,dir*-1,dir>0?'fwdR':'fwdL');g.restore()}
+  for(let i=0;i<n1;i++)player(100+i*52+shift,1,'#6ea2ff',FL>=FR,g1<100,done==='сині');
+  for(let i=0;i<n2;i++)player(620-i*52+shift,-1,'#6fd9b8',FR>=FL,g2<100,done==='зелені');
+  arrow(g,mid-80,120,mid-80-Math.min(FL/6,80),120,'#2a6fdb',5);arrow(g,mid+80,120,mid+80+Math.min(FR/6,80),120,'#2a9d8f',5);
+  if(done)txt(g,'Перемогли '+done+'!',360,50,28,INK,'center');
+ }
+ return{frame,start(){pos=0;vel=0;done=null;last=''}}})();
+
+/* ---- tech cards ---- */
+const TECH=[
+ ['🚲','Велосипед',[['Тертя','гальма, шини й дорога, ланцюг (його мастять)'],['Пружність','пружина сідла, амортизатор'],['Тяжіння','тримає велосипедиста на дорозі'],['Опір повітря','гонщики пригинаються']]],
+ ['🚀','Ракета',[['Реактивна сила','гази вниз — ракета вгору (взаємодія)'],['Тяжіння','ракета долає його, щоб піднятися'],['Опір повітря','на початку польоту, у космосі його немає']]],
+ ['✈️','Літак',[['Підйомна сила','повітря тисне на крило знизу'],['Тяга','двигун штовхає літак уперед'],['Опір повітря','гальмує, тому ніс гострий'],['Тяжіння','тягне вниз']]],
+ ['⛵','Корабель',[['Архімеда','корабель плаває, бо він «порожнистий» (як човник із пластиліну)'],['Тяжіння','тягне вниз'],['Опір води','гальмує, тому форма обтічна']]],
+ ['🚗','Автомобіль',[['Тертя','шини зчіплюються з дорогою; гальмівні колодки'],['Пружність','ресори й амортизатори'],['Опір повітря','тому форма обтічна'],['Тяжіння','вага авто тисне на колеса']]],
+ ['⛸️','Ковзани та лижі',[['Мале тертя','лід і лезо — ковзання майже без тертя'],['Тяжіння','скочування з гори'],['Велике тертя','лижі з воском чіпляються при підйомі']]]
+];
+$('#tech').innerHTML=TECH.map(([ic,t,f])=>`<div class="flip" onclick="this.classList.toggle('open')"><div><div class="f"><span>${ic}</span><b>${t}</b><small style="color:var(--mut);margin-top:6px">торкнись</small></div><div class="b"><b>${t}: сили</b><ul>${f.map(a=>`<li><b>${a[0]}:</b> ${a[1]}</li>`).join('')}</ul></div></div></div>`).join('');
+
+/* ---- quiz ---- */
+const QZ=[
+ ['Яким приладом вимірюють силу?',['секундомір','динамометр','термометр','лінійка'],1],
+ ['Як відштовхується ракета у космосі?',['від повітря','від Землі','викидає гази, і вони штовхають її','від Сонця'],2],
+ ['Що зміниться на Місяці порівняно з Землею?',['маса людини','вага людини','кількість речовини в тілі','колір шкіри'],1],
+ ['Куди спрямована сила тертя?',['за рухом','проти руху','вгору','вбік'],1],
+ ['Чому яйце плаває в дуже солоній воді?',['сіль робить яйце легшим','солона вода виштовхує сильніше','яйце вдихає повітря','вода стає теплішою'],1],
+ ['Як зменшити швидкість падіння парашутиста?',['зменшити площу купола','збільшити площу купола','обважнити його','підняти вище'],1]
+];
+let score=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q card"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('');
+$$('#quiz button').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.j,ok=QZ[i][2]===j;const row=$$(`#quiz button[data-q="${i}"]`);if(row.some(x=>x.disabled))return;row.forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'bad');if(!ok)row[QZ[i][2]].classList.add('ok');else score++;$('#fb'+i).textContent=ok?'Правильно!':'Правильна відповідь підсвічена.';setM('m-q',score/QZ.length,score+' з '+QZ.length,'#2a9d8f');say('quiz',ok?'Молодець! Так тримати!':'Нічого, наступного разу вийде!')});
+
+/* ---- deck ---- */
+const slides=$$('.slide');let cur=-1,last=performance.now();
+const menu=$('#top');slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.onclick=()=>go(i);menu.appendChild(b)});
+const RID=[null,
+ ['Крил не має, а летить до зірок. Хвіст із вогню — і тільки вгору! Що це?','Ракета',['Літак','Вертоліт','Повітряна кулька']],
+ ['Ковзаню по льоду й відштовхуюсь від друга — і ми роз’їжджаємось у різні боки. Як це називається?','Взаємодія',['Випадковість','Магія','Вітер']],
+ ['Мене розтягнеш — я стисну назад. На батуті я твій помічник. Яка я сила?','Сила пружності',['Сила тертя','Сила тяжіння','Сила Архімеда']],
+ ['Невидима рука тримає тебе на землі, а яблуко тягне з гілки вниз. Яка це сила?','Сила тяжіння',['Сила пружності','Сила вітру','Магнітна сила']],
+ ['Шини взимку мене люблять, а ковзани не люблять. Я завжди проти руху. Хто я?','Сила тертя',['Сила тяжіння','Сила пружності','Сила Архімеда']],
+ ['У прісній воді яйце тоне, а в дуже солоній спливає. Яка сила його виштовхує?','Сила Архімеда',['Сила тертя','Сила пружності','Сила тяжіння']],
+ ['Падаю з неба, а мене гальмують великий купол і повітря. Яка сила сповільнює парашутиста?','Опір повітря',['Сила пружності','Сила Архімеда','Магнітна сила']],
+ ['Двоє тягнуть канат однаково сильно — і канат стоїть. Які тоді сили?','Зрівноважені',['Нульові','Однобокі','Невидимі']],
+ ['Має два колеса, педалі й гальма. Їде без бензину, лише на твоїй силі. Що це?','Велосипед',['Ракета','Літак','Корабель']],
+ ['Питання є, відповіді є, а правильну вибрати треба тобі. Що це?','Тест',['Малюнок','Пісня','Танець']],
+ ['Іду з тобою зі школи додому, живу в зошиті, а перевіряє мене вчитель. Що це?','Домашнє завдання',['Канікули','Перерва','Обід']]];
+const unlocked=new Set([0]);
+const plain=i=>slides[i].dataset.t.replace(/^\S+\s/,'');
+function chipText(i){return unlocked.has(i)?slides[i].dataset.t:'🔒 '+plain(i)}
+function unlock(i){unlocked.add(i);menu.children[i].textContent=chipText(i)}
+function ask(i){
+ const [q,ok,bad]=RID[i];const opts=[...bad.map(t=>[t,0]),[ok,1]].sort(()=>Math.random()-.5);
+ const o=$('#riddle');
+ o.innerHTML=`<div class="rcard"><div class="guide">${ROBOT}<div class="bubble"><b>Загадка перед розділом «${plain(i)}»</b><br>${q}</div></div><div class="ropts">${opts.map(([t,c])=>`<button data-c="${c}">${t}</button>`).join('')}</div><div class="rfb" id="rfb">Обери правильну відповідь — і розділ відкриється.</div><button class="rclose">Закрити</button></div>`;
+ o.classList.add('on');
+ o.querySelectorAll('.ropts button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.c==='1'){b.classList.add('ok');o.querySelectorAll('.ropts button').forEach(x=>x.disabled=true);$('#rfb').textContent='Правильно! Відкриваю розділ…';unlock(i);setTimeout(()=>{o.classList.remove('on');show(i)},800)}
+  else{b.classList.add('bad','shake');b.disabled=true;$('#rfb').textContent='Не те. Подумай ще й обери іншу відповідь.'}});
+ o.querySelector('.rclose').onclick=()=>o.classList.remove('on')}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;if(!unlocked.has(i)){ask(i);return}show(i)}
+function show(i){if(i===cur)return;slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('past',k<i)});[...menu.children].forEach((d,k)=>{d.classList.toggle('on',k===i);if(k===i)d.scrollIntoView({inline:'center',block:'nearest'})});$('#cnt').textContent=(i+1)+' / '+slides.length;cur=i;const sim=SIMS[slides[i].dataset.sim];sim&&sim.start&&sim.start()}
+function toggleTeacher(){document.body.classList.toggle('teacher')}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if($('#riddle').classList.contains('on')){if(e.key==='Escape')$('#riddle').classList.remove('on');return}if(e.key==='u'||e.key==='U'||e.key==='г'||e.key==='Г'){slides.forEach((_,i)=>unlock(i));return}if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);else if(e.key==='n'||e.key==='N'||e.key==='т'||e.key==='Т')toggleTeacher()});
+function loop(t){const dt=Math.min((t-last)/1000,.05);last=t;const sim=SIMS[slides[cur]?.dataset.sim];if(sim&&sim.frame)sim.frame(dt);requestAnimationFrame(loop)}
+slides.forEach((_,i)=>{menu.children[i].textContent=chipText(i)});show(0);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
